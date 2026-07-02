@@ -1,0 +1,17 @@
+        services:
+          api:
+            build: .
+            ports:
+              - "8000:8000"
+            volumes:
+              - .:/app
+
+db:
+  image: postgres:16-alpine
+  environment:
+    POSTGRES_DB: app
+    POSTGRES_USER: app
+    POSTGRES_PASSWORD: app
+  ports:
+    - "5432:5432"
+
